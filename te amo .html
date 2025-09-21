@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ramo de Rosas Amarillas Realistas</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #fff8e7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  canvas {
+    display: block;
+  }
+
+  .carta {
+    position: absolute;
+    width: 200px;
+    height: 120px;
+    background: #fffbea;
+    border: 2px solid #e6b800;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .mensaje {
+    display: none;
+    position: absolute;
+    width: 250px;
+    padding: 15px;
+    background: #fffbea;
+    border: 2px solid #e6b800;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+  }
+
+  .mensaje.mostrar { display: block; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="carta" id="carta">💌 Haz clic aquí</div>
+<div class="mensaje" id="mensaje">
+  🌹 Hoy es un día especial,<br>
+  así como este ramo de rosas amarillas,<br>
+  quiero alegrar tu corazón 💛
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Función para dibujar una rosa realista
+function dibujarRosa(x, y, tamaño) {
+  const capas = 5; // capas de pétalos
+  for (let c = capas; c > 0; c--) {
+    const radio = (tamaño / capas) * c;
+    const petalos = 6 + c; // más capas, más pétalos
+    for (let i = 0; i < petalos; i++) {
+      const angle = (i / petalos) * Math.PI * 2;
+      const px = x + Math.cos(angle) * radio * 0.6;
+      const py = y + Math.sin(angle) * radio * 0.6;
+      ctx.beginPath();
+      ctx.ellipse(px, py, radio * 0.5, radio * 0.8, angle, 0, 2 * Math.PI);
+      ctx.fillStyle = `hsl(50, 100%, ${60 - c*5}%)`; // tonos amarillos
+      ctx.fill();
+    }
+  }
+  // Centro de la rosa
+  ctx.beginPath();
+  ctx.arc(x, y, tamaño / 10, 0, 2 * Math.PI);
+  ctx.fillStyle = '#e6b800';
+  ctx.fill();
+}
+
+// Dibujar muchas rosas
+const cantidad = 2000; // 2000 para rendimiento
+for (let i = 0; i < cantidad; i++) {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height;
+  const tamaño = Math.random() * 15 + 10; // tamaño aleatorio
+  dibujarRosa(x, y, tamaño);
+}
+
+// Carta
+const carta = document.getElementById("carta");
+const mensaje = document.getElementById("mensaje");
+carta.addEventListener("click", () => {
+  carta.style.display = "none";
+  mensaje.classList.add("mostrar");
+});
+
+// Ajuste canvas al redimensionar
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  // Podrías redibujar las rosas si quieres
+});
+</script>
+</body>
+</html>
+
+
+
